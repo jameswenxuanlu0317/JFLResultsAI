@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Free Demo — JFL Results AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/"><img src="logo.avif" alt="JFL Results AI" /></a>
+  <div class="nav-links">
+    <a href="/#how-it-works">How It Works</a>
+    <a href="/#calculator">Calculator</a>
+    <a href="/#features">Features</a>
+    <a href="/book-meeting-with-us" class="btn-purple">Try Free Demo</a>
+  </div>
+</nav>
+
+<div class="book-hero">
+  <h1>TALK TO AN <span>AI EXPERT</span></h1>
+  <h2>BOOK A <span>FREE DEMO</span> CALL</h2>
+  <div class="scroll-arrow">⬇</div>
+</div>
+
+<div class="book-form-section">
+  <form class="contact-form" action="https://formspree.io/f/mqejrbde" method="POST" onsubmit="handleSubmit(event)">
+    <!-- Redirect to thank-you page on success -->
+    <input type="hidden" name="_next" value="https://jflresultsai.com/thank-you" />
+
+    <div class="form-field">
+      <label>Full Name <span class="req">*</span></label>
+      <input type="text" name="name" placeholder="James Smith" required />
+    </div>
+    <div class="form-field">
+      <label>Email Address <span class="req">*</span></label>
+      <input type="email" name="email" placeholder="james@yourcompany.com" required />
+    </div>
+    <div class="form-field">
+      <label>Phone Number <span class="req">*</span></label>
+      <input type="tel" name="phone" placeholder="+1 (555) 000-0000" required />
+    </div>
+    <div class="form-field">
+      <label>Company Name <span class="req">*</span></label>
+      <input type="text" name="company" placeholder="Acme Inc." required />
+    </div>
+    <div class="form-field">
+      <label>Company Website</label>
+      <input type="text" name="website" id="website" placeholder="www.yourcompany.com" />
+    </div>
+    <div class="form-field">
+      <label>Tell Us About Your Business</label>
+      <textarea name="message" placeholder="What industry are you in? How many leads do you get per month?"></textarea>
+    </div>
+    <button type="submit" class="btn-purple form-submit" id="submit-btn">BOOK MY FREE DEMO →</button>
+    <p id="form-status" style="margin-top:1rem;text-align:center;font-size:0.9rem;display:none;"></p>
+  </form>
+</div>
+
+<footer>
+  <div class="footer-logo"><img src="logo.avif" alt="JFL Results AI" /></div>
+  <div class="footer-contact">
+    <a href="mailto:james@jflresults.com">james@jflresults.com</a> &nbsp;|&nbsp;
+    <a href="tel:+12248043692">+1 224 804 3692</a>
+  </div>
+  <div class="footer-links">
+    <a href="/termsofservice">Terms and Conditions</a>
+    <a href="/privacypolicy">Privacy Policy</a>
+  </div>
+  <p class="footer-copy">© 2026 JFL Results. All Rights Reserved.</p>
+</footer>
+
+<script>
+  // Auto-prepend https:// to website field if missing
+  document.getElementById('website').addEventListener('blur', function() {
+    let val = this.value.trim();
+    if (val && !val.startsWith('http://') && !val.startsWith('https://')) {
+      this.value = 'https://' + val;
+    }
+  });
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById('submit-btn');
+    const status = document.getElementById('form-status');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        window.location.href = '/thank-you';
+      } else {
+        status.style.display = 'block';
+        status.style.color = '#e53e3e';
+        status.textContent = 'Something went wrong. Please email us at james@jflresults.com';
+        btn.disabled = false;
+        btn.textContent = 'BOOK MY FREE DEMO →';
+      }
+    } catch {
+      status.style.display = 'block';
+      status.style.color = '#e53e3e';
+      status.textContent = 'Network error. Please try again.';
+      btn.disabled = false;
+      btn.textContent = 'BOOK MY FREE DEMO →';
+    }
+  }
+</script>
+</body>
+</html>

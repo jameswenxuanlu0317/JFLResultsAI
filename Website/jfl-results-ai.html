@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JFLResults.AI - Boost Sales with AI</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --purple: #7d5ee8;
+      --purple-dark: #6a4ed4;
+      --purple-light: #f0ecff;
+      --white: #ffffff;
+      --offwhite: #f8f8fc;
+      --text: #1a1a2e;
+      --gray: #666680;
+      --card-bg: #ffffff;
+      --border: #e0daf7;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--text);
+      font-family: 'Arial', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 84px;
+      box-shadow: 0 2px 12px rgba(125,94,232,0.08);
+    }
+    .nav-logo { text-decoration: none; display: flex; align-items: center; }
+    .nav-logo img { height: 58px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a {
+      color: var(--text); text-decoration: none;
+      font-size: 1rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--purple); }
+    .btn-purple {
+      background: var(--purple); color: #fff;
+      padding: 0.7rem 1.6rem; border-radius: 6px;
+      font-weight: 900; font-size: 0.95rem; letter-spacing: 1.5px;
+      text-transform: uppercase; text-decoration: none;
+      transition: background 0.2s; border: none; cursor: pointer;
+    }
+    .btn-purple:hover { background: var(--purple-dark); }
+    .btn-outline {
+      border: 2px solid var(--purple); color: var(--purple);
+      padding: 0.75rem 2rem; border-radius: 6px;
+      font-weight: 900; font-size: 0.85rem; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      display: inline-block; transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--purple); color: #fff; }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 5%; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 3px; color: var(--purple);
+      text-transform: uppercase; margin-bottom: 1rem; font-weight: 700;
+    }
+    h1, h2, h3 { text-transform: uppercase; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding-top: 120px;
+      background: #fff;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 120% 80% at 60% 40%, rgba(125,94,232,0.08) 0%, transparent 70%),
+                  radial-gradient(ellipse 80% 60% at 20% 80%, rgba(125,94,232,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    #hero .section-label { color: var(--gray); font-size: 1.1rem; position: relative; }
+    #hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: 2px; color: var(--text);
+      position: relative;
+    }
+    #hero h1 span { color: var(--purple); }
+    #hero .hero-sub {
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
+      color: var(--text); margin: 1.5rem 0 2.5rem;
+      max-width: 700px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; position: relative;
+    }
+    #hero .hero-sub span { color: var(--purple); }
+    .btn-hero-outline {
+      border: 2px dashed var(--purple); color: var(--text);
+      padding: 1rem 2.5rem; border-radius: 40px;
+      font-weight: 900; font-size: 0.9rem; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      display: inline-block; transition: all 0.2s;
+      background: transparent; cursor: pointer; position: relative;
+    }
+    .btn-hero-outline:hover { background: var(--purple); color: #fff; border-style: solid; }
+    .btn-white {
+      background: #fff; color: var(--purple);
+      padding: 1rem 2.5rem; border-radius: 6px;
+      font-weight: 900; font-size: 0.9rem; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      display: inline-block; transition: all 0.2s;
+      border: none; cursor: pointer;
+    }
+    .btn-white:hover { background: var(--purple-light); }
+
+    /* ── AI SKYROCKET ── */
+    #ai-sales { background: var(--offwhite); text-align: center; }
+    #ai-sales h2 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; margin-bottom: 3rem; color: var(--text); }
+    #ai-sales h2 span { color: var(--purple); }
+    .cards-3 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem; margin-bottom: 3rem;
+    }
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-top: 4px solid var(--purple);
+      padding: 2rem 1.5rem; border-radius: 8px; text-align: left;
+      box-shadow: 0 4px 20px rgba(125,94,232,0.08);
+    }
+    .card h3 { font-size: 1rem; letter-spacing: 1px; margin-bottom: 1rem; color: var(--purple); }
+    .card p { color: var(--gray); font-size: 0.95rem; line-height: 1.7; }
+
+    /* ── CALCULATOR ── */
+    #calculator { background: var(--offwhite); text-align: center; }
+    #calculator h2 { font-size: clamp(1.6rem, 3.5vw, 2.5rem); font-weight: 900; margin-bottom: 0.5rem; color: var(--text); }
+    #calculator h2 span { color: var(--purple); }
+    #calculator .subtitle { color: var(--text); font-size: 0.78rem; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; margin-bottom: 3rem; }
+    .calc-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.25rem; max-width: 820px; margin: 0 auto;
+    }
+    .calc-card {
+      background: linear-gradient(135deg, #7b6fe0 0%, #9c5fe8 100%);
+      border-radius: 16px; padding: 2.5rem 2rem 2rem;
+      text-align: left; color: #fff;
+    }
+    .calc-card-label {
+      font-size: 0.78rem; font-weight: 900; letter-spacing: 1.5px;
+      text-transform: uppercase; color: rgba(255,255,255,0.9);
+      margin-bottom: 1.5rem; line-height: 1.4;
+    }
+    .calc-card-value {
+      font-size: 2rem; font-weight: 900; color: #fff;
+      text-align: center; margin-top: 0.5rem;
+    }
+    .calc-result-card {
+      background: linear-gradient(135deg, #7b6fe0 0%, #9c5fe8 100%);
+      border-radius: 16px; padding: 2.5rem 2rem;
+      display: flex; flex-direction: column;
+      align-items: flex-start; justify-content: center; color: #fff;
+    }
+    .calc-result-card .result-label {
+      font-size: 0.85rem; font-weight: 900; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 0.75rem;
+    }
+    .calc-result-card .result-amount {
+      font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; color: #fff;
+    }
+
+    /* ── SLIDERS ── */
+    .calc-slider { width: 100%; -webkit-appearance: none; appearance: none;
+      height: 5px; border-radius: 3px; outline: none; cursor: pointer;
+      background: rgba(255,255,255,0.4);
+    }
+    .calc-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: #1a1a2e; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .calc-slider::-moz-range-thumb {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: #1a1a2e; cursor: pointer; border: none;
+    }
+    @media (max-width: 600px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    /* ── HOW IT WORKS ── */
+    #how-it-works { background: var(--white); text-align: center; }
+    #how-it-works h2 { font-size: clamp(1.6rem, 3.5vw, 2.5rem); font-weight: 900; margin-bottom: 3.5rem; color: var(--text); }
+    #how-it-works h2 span { color: var(--purple); }
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem; margin-bottom: 3rem;
+    }
+    .step {
+      background: var(--purple-light); border: 1px solid var(--border);
+      border-radius: 10px; padding: 2.5rem 1.5rem;
+    }
+    .step-num {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: var(--purple); color: #fff;
+      font-size: 1.3rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    .step h3 { font-size: 0.9rem; letter-spacing: 1.5px; line-height: 1.5; color: var(--text); }
+
+    /* ── NEVER MISS ── */
+    #never-miss { background: var(--offwhite); text-align: center; padding: 80px 5%; }
+    #never-miss h2 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900; color: var(--text);
+      line-height: 1.1; margin-bottom: 2rem;
+    }
+    #never-miss h2 span { color: var(--purple); }
+    .btn-purple-solid {
+      background: var(--purple); color: #fff;
+      padding: 1rem 2.5rem; border-radius: 6px;
+      font-weight: 900; font-size: 0.9rem; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      display: inline-block; transition: all 0.2s;
+    }
+    .btn-purple-solid:hover { background: var(--purple-dark); }
+
+    /* ── INDUSTRIES ── */
+    #industries { background: var(--offwhite); text-align: center; }
+    #industries h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900;
+      margin-bottom: 3.5rem; color: var(--text); line-height: 1.15;
+    }
+    #industries h2 span { color: var(--purple); }
+    .industry-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 2.5rem 1.5rem; max-width: 900px; margin: 0 auto;
+    }
+    @media (max-width: 700px) { .industry-grid { grid-template-columns: repeat(3, 1fr); } }
+    .industry-item {
+      display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+    }
+    .industry-icon {
+      width: 72px; height: 72px; color: var(--purple);
+    }
+    .industry-item span {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--text); line-height: 1.4; text-align: center;
+    }
+
+    /* ── FEATURES CHECKLIST ── */
+    #features { background: var(--offwhite); text-align: center; }
+    #features .intro { color: var(--gray); margin-bottom: 0.75rem; font-size: 1rem; font-family: 'Georgia', serif; font-style: italic; letter-spacing: 0.5px; }
+    #features h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 900; margin-bottom: 1rem; color: var(--text); line-height: 1.1; letter-spacing: -0.5px; }
+    #features h2 span { color: var(--purple); }
+    #features .sub { color: var(--gray); font-size: 1.1rem; margin-bottom: 3rem; font-family: 'Georgia', serif; font-style: italic; }
+    .checklist {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; margin-bottom: 3rem; max-width: 1100px; margin-left: auto; margin-right: auto;
+    }
+    @media (max-width: 900px) { .checklist { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .checklist { grid-template-columns: 1fr; } }
+    .check-item {
+      display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(125,94,232,0.06); text-align: center; align-items: center;
+    }
+    .check-icon {
+      min-width: 28px; height: 28px; border-radius: 50%;
+      background: var(--purple); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 900; margin-top: 2px;
+    }
+    .check-item h4 { font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 0.4rem; color: var(--purple); text-align: center; }
+    .check-item p { color: var(--gray); font-size: 0.97rem; line-height: 1.6; text-align: center; }
+    #features .cta { text-align: center; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      border-top: 1px solid #2a2a4a;
+      padding: 50px 5% 30px; text-align: center;
+    }
+    .footer-logo { margin-bottom: 1.25rem; }
+    .footer-logo img { height: 50px; width: auto; }
+    .footer-contact { color: #aaa; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .footer-contact a { color: #aaa; text-decoration: none; }
+    .footer-contact a:hover { color: var(--purple); }
+    .footer-links { margin-bottom: 1.5rem; }
+    .footer-links a { color: #aaa; text-decoration: none; font-size: 0.85rem; margin: 0 1rem; }
+    .footer-links a:hover { color: var(--purple); }
+    .footer-copy { color: #555; font-size: 0.8rem; }
+
+    /* ── PAGES ── */
+    .page { display: none; padding-top: 90px; min-height: 100vh; }
+    .page.active { display: block; }
+    #home-page.active { display: block; }
+    .page-inner { max-width: 900px; margin: 0 auto; padding: 60px 5%; }
+    .page-inner h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; margin-bottom: 2rem; color: var(--text); }
+    .page-inner h2 { font-size: 1.1rem; color: var(--purple); margin: 2rem 0 0.75rem; letter-spacing: 1px; }
+    .page-inner p, .page-inner li { color: var(--gray); line-height: 1.8; font-size: 0.95rem; margin-bottom: 1rem; }
+
+    /* ── BOOK PAGE ── */
+    .book-page {
+      background: var(--purple-light);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      min-height: 100vh; text-align: center;
+      padding: 120px 5% 80px;
+    }
+    .book-page .section-label { display: none; }
+    .book-page h1 { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; margin-bottom: 0.4rem; color: var(--text); letter-spacing: -1px; }
+    .book-page h1 span { color: var(--purple); }
+    .book-page h2 { font-size: clamp(1rem, 2.5vw, 1.5rem); font-weight: 900; color: var(--text); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+    .book-page h2 span { color: var(--purple); }
+    .book-page .scroll-arrow { font-size: 1.5rem; color: var(--purple); margin-bottom: 2.5rem; }
+    .contact-form {
+      background: #fff; border-radius: 12px; padding: 2.5rem;
+      width: 100%; max-width: 560px; text-align: left;
+      box-shadow: 0 8px 40px rgba(125,94,232,0.15);
+    }
+    .form-field { margin-bottom: 1.25rem; }
+    .form-field label {
+      display: block; font-size: 0.75rem; letter-spacing: 1.5px;
+      color: var(--purple); text-transform: uppercase; margin-bottom: 0.4rem; font-weight: 700;
+    }
+    .form-field input, .form-field textarea {
+      width: 100%; background: var(--offwhite); border: 1px solid var(--border);
+      color: var(--text); padding: 0.75rem 1rem; border-radius: 6px;
+      font-size: 0.95rem; outline: none; font-family: inherit; transition: border-color 0.2s;
+    }
+    .form-field input:focus, .form-field textarea:focus { border-color: var(--purple); }
+    .form-field textarea { resize: vertical; min-height: 120px; }
+    .form-submit { width: 100%; padding: 1rem; font-size: 1rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) { .nav-links { gap: 1rem; } .nav-links a { font-size: 0.7rem; } }
+    @media (max-width: 560px) { nav { padding: 0 4%; } .nav-links a:not(.btn-purple) { display: none; } }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════ -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')"><img src="data:image/avif;base64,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" alt="JFL Results AI" /></a>
+  <div class="nav-links">
+    <a href="#how-it-works" onclick="showPage('home')">How It Works</a>
+    <a href="#calculator" onclick="showPage('home')">Calculator</a>
+    <a href="#features" onclick="showPage('home')">Features</a>
+    <a href="#" class="btn-purple" onclick="showPage('book'); return false;">Try Free Demo</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════ -->
+<div id="home-page" class="page active">
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="section-label">AI That Turns Lost Customers Into Sales</p>
+    <h1>BOOK MORE WITH <span>AI</span></h1>
+    <p class="hero-sub">And INSTANTLY <span>SAVE TIME</span> AND <span>CLOSE DEALS</span> WITH LEADS</p>
+    <a href="#" class="btn-hero-outline" onclick="showPage('book'); return false;">TRY FREE DEMO</a>
+  </section>
+
+  <!-- AI SKYROCKET -->
+  <section id="ai-sales">
+    <p class="section-label">What AI Does For You</p>
+    <h2>AI CAN <span>SKYROCKET</span> YOUR SALES</h2>
+    <div class="cards-3">
+      <div class="card">
+        <h3>Close New Leads Much Faster</h3>
+        <p>Achieve faster, better, and more personal follow-up, that creates more happy customers at a higher conversion rate.</p>
+      </div>
+      <div class="card">
+        <h3>Sell More To Your Current Customers</h3>
+        <p>Increase the lifetime value of every single customer, by upselling and cross-selling new products and driving additional purchases.</p>
+      </div>
+      <div class="card">
+        <h3>Turn Old Leads Into New Revenue</h3>
+        <p>Close more deals without increasing marketing expenses, and lower the cost of acquiring a new customer.</p>
+      </div>
+    </div>
+    <a href="#" class="btn-outline" onclick="showPage('book'); return false;">AI DEMO</a>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="calculator">
+    <h2>CALCULATE YOUR <span>LOST REVENUE</span></h2>
+    <p class="subtitle">These numbers are based on the results we usually see in the market</p>
+    <div class="calc-grid">
+      <!-- Card 1: New Leads -->
+      <div class="calc-card">
+        <div class="calc-card-label">Amount of New Leads (Monthly):</div>
+        <input class="calc-slider" type="range" id="c-leads" min="100" max="20000" step="100" value="5000" oninput="calcUpdate();" />
+        <div class="calc-card-value" id="c-leads-val">5,000</div>
+      </div>
+      <!-- Card 2: Current Customers -->
+      <div class="calc-card">
+        <div class="calc-card-label">Amount of Current Customers to Upsell to:</div>
+        <input class="calc-slider" type="range" id="c-customers" min="100" max="20000" step="100" value="5000" oninput="calcUpdate();" />
+        <div class="calc-card-value" id="c-customers-val">5,000</div>
+      </div>
+      <!-- Card 3: Aged Leads -->
+      <div class="calc-card">
+        <div class="calc-card-label">Amount of Aged Leads:</div>
+        <input class="calc-slider" type="range" id="c-aged" min="1000" max="200000" step="1000" value="50000" oninput="calcUpdate();" />
+        <div class="calc-card-value" id="c-aged-val">50,000</div>
+      </div>
+      <!-- Card 4: Result -->
+      <div class="calc-result-card">
+        <div class="result-label">You are missing out on:</div>
+        <div class="result-amount" id="c-result">$1,625,000</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works">
+    <p class="section-label">The Process</p>
+    <h2>HERE IS <span>HOW IT WORKS</span>...</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>A New Lead Comes In<br>From Your Campaign</h3>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>The AI Ensures Every Lead Is Engaged Over<br>Instagram / Facebook / SMS</h3>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Qualified Leads Are<br>Booked In With Your Team</h3>
+      </div>
+    </div>
+    <a href="#" class="btn-purple" style="padding:1rem 2.5rem;font-size:0.9rem;" onclick="showPage('book'); return false;">TRY FREE DEMO</a>
+  </section>
+
+  <!-- NEVER MISS -->
+  <section id="never-miss">
+    <h2>Your sales team will<br><span>NEVER</span> miss a lead again</h2>
+    <a href="#" class="btn-purple-solid" onclick="showPage('book'); return false;">Talk to JFL</a>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section id="industries">
+    <h2>INDUSTRIES WE HAVE SEEN<br><span>REMARKABLE SUCCESS</span> IN...</h2>
+    <div class="industry-grid">
+      <!-- Automotive -->
+      <div class="industry-item">
+        <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 36l6-16h36l6 16"/><rect x="4" y="36" width="56" height="14" rx="3"/><circle cx="16" cy="50" r="5"/><circle cx="48" cy="50" r="5"/><path d="M11 36h42"/>
+        </svg>
+        <span>Automotive</span>
+      </div>
+      <!-- Travel -->
+      <div class="industry-item">
+        <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="32" cy="32" r="26"/><path d="M6 32h52M32 6C24 16 20 24 20 32s4 16 12 26M32 6c8 10 12 18 12 26s-4 16-12 26"/>
+          <path d="M10 20h44M10 44h44"/>
+        </svg>
+        <span>Travel</span>
+      </div>
+      <!-- Solar -->
+      <div class="industry-item">
+        <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="24" width="42" height="28" rx="2"/><line x1="4" y1="36" x2="46" y2="36"/><line x1="4" y1="48" x2="46" y2="48"/><line x1="18" y1="24" x2="18" y2="52"/><line x1="32" y1="24" x2="32" y2="52"/>
+          <circle cx="54" cy="14" r="6"/><line x1="54" y1="2" x2="54" y2="6"/><line x1="54" y1="22" x2="54" y2="26"/><line x1="42" y1="14" x2="46" y2="14"/><line x1="62" y1="14" x2="58" y2="14"/><line x1="45.8" y1="5.8" x2="48.6" y2="8.6"/><line x1="62.2" y1="22.2" x2="59.4" y2="19.4"/>
+        </svg>
+        <span>Solar</span>
+      </div>
+      <!-- Roofing -->
+      <div class="industry-item">
+        <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4,32 32,8 60,32"/><rect x="12" y="32" width="40" height="24"/><rect x="26" y="42" width="12" height="14"/>
+          <line x1="12" y1="38" x2="52" y2="38"/><line x1="12" y1="44" x2="52" y2="44"/><line x1="20" y1="32" x2="20" y2="56"/><line x1="44" y1="32" x2="44" y2="56"/>
+        </svg>
+        <span>Roofing</span>
+      </div>
+      <!-- Siding -->
+      <div class="industry-item">
+        <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="48" height="12" rx="2"/><rect x="8" y="26" width="48" height="12" rx="2"/><rect x="8" y="44" width="48" height="12" rx="2"/>
+        </svg>
+        <span>Siding</span>
+      </div>
+      <!-- Window Remodeling -->
+      <div class="industry-item">
+        <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="48" height="48" rx="2"/><line x1="32" y1="8" x2="32" y2="56"/><line x1="8" y1="32" x2="56" y2="32"/>
+          <path d="M16 16l6 6M42 16l6 6M16 40l6 6M42 40l6 6"/>
+        </svg>
+        <span>Window<br>Remodeling</span>
+      </div>
+      <!-- Clinics -->
+      <div class="industry-item">
+        <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="32" cy="32" r="26"/><line x1="32" y1="18" x2="32" y2="46"/><line x1="18" y1="32" x2="46" y2="32"/>
+        </svg>
+        <span>Clinics</span>
+      </div>
+      <!-- Kitchen Remodeling -->
+      <div class="industry-item">
+        <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="28" width="56" height="28" rx="2"/><rect x="4" y="28" width="28" height="28"/><rect x="32" y="28" width="28" height="28"/>
+          <path d="M18 28v-8a6 6 0 0112 0v8"/><line x1="4" y1="42" x2="60" y2="42"/>
+          <circle cx="16" cy="35" r="2" fill="currentColor"/><circle cx="48" cy="35" r="2" fill="currentColor"/>
+        </svg>
+        <span>Kitchen<br>Remodeling</span>
+      </div>
+      <!-- Flooring -->
+      <div class="industry-item">
+        <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <parallelogram points=""/><path d="M4 48L20 16h40L44 48z"/><line x1="16" y1="32" x2="56" y2="32"/><line x1="8" y1="40" x2="50" y2="40"/><line x1="28" y1="16" x2="12" y2="48"/><line x1="44" y1="16" x2="28" y2="48"/>
+        </svg>
+        <span>Flooring</span>
+      </div>
+      <!-- And More -->
+      <div class="industry-item">
+        <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="16" cy="32" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="48" cy="32" r="5"/>
+        </svg>
+        <span>And More</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES / CHECKLIST -->
+  <section id="features">
+    <p class="intro">Don't Burn Your Leads</p>
+    <h2>ENSURE YOUR AI COMPANY HAS <span>THE FOLLOWING</span>...</h2>
+    <p class="sub">Before choosing an AI partner, make sure they tick every box below.</p>
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div>
+          <h4>Does the AI Sound Human?</h4>
+          <p>AI that can text without sounding like a robot.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div>
+          <h4>Is It a Done-For-You Service?</h4>
+          <p>Get an expert to create AI for you. Ensuring high conversion rates and setup in under 7 days.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div>
+          <h4>Do You Pay on Results Only?</h4>
+          <p>No upfront costs. Run a 100% free test, and only pay on real results.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div>
+          <h4>Multi-Text Responses</h4>
+          <p>AI's ability to respond to multiple messages when a lead sends two or more messages in a row.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div>
+          <h4>In-Convo Scheduling</h4>
+          <p>The AI's ability to schedule appointments dynamically in the conversation — not with a booking link. Results in higher conversions.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div>
+          <h4>Stop Sequence</h4>
+          <p>AI's ability to stop responding when the lead isn't interested anymore.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div>
+          <h4>Azure Servers</h4>
+          <p>Custom solutions on robust Azure servers with better uptime and end-to-end encryption. No use of limited no-code automation tools.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div>
+          <h4>Custom Integrations</h4>
+          <p>The ability to custom code integrations to any calendar/CRM. Ensuring you don't have to change day-to-day operations.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cta">
+      <p style="color:var(--gray);margin-bottom:1.5rem;font-size:1.15rem;font-family:'Georgia',serif;font-style:italic;letter-spacing:0.5px;">Start using AI today</p>
+      <a href="#" class="btn-purple" style="padding:1rem 2.5rem;font-size:0.9rem;" onclick="showPage('book'); return false;">Run a Free Test</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><img src="data:image/avif;base64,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" alt="JFL Results AI" /></div>
+    <div class="footer-contact">
+      <a href="mailto:james@jflresults.com">james@jflresults.com</a> &nbsp;|&nbsp;
+      <a href="tel:+12248043692">+1 224 804 3692</a>
+    </div>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('terms'); return false;">Terms and Conditions</a>
+      <a href="#" onclick="showPage('privacy'); return false;">Privacy Policy</a>
+    </div>
+    <p class="footer-copy">© 2026 JFL Results. All Rights Reserved.</p>
+  </footer>
+
+</div><!-- /home-page -->
+
+<!-- ════════════════════════════════════
+     BOOK MEETING PAGE
+════════════════════════════════════ -->
+<div id="book-page" class="page">
+  <div class="book-page">
+    <h1>TALK TO AN <span>AI EXPERT</span></h1>
+    <h2>BOOK A <span>FREE DEMO</span> CALL</h2>
+    <div class="scroll-arrow">⬇</div>
+    <form class="contact-form" action="https://formspree.io/f/mqejrbde" method="POST" onsubmit="formSubmit(event)">
+      <div class="form-field">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="James Smith" required />
+      </div>
+      <div class="form-field">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="james@yourcompany.com" required />
+      </div>
+      <div class="form-field">
+        <label>Phone Number</label>
+        <input type="tel" name="phone" placeholder="+1 (555) 000-0000" />
+      </div>
+      <div class="form-field">
+        <label>Company Name</label>
+        <input type="text" name="company" placeholder="Acme Inc." />
+      </div>
+      <div class="form-field">
+        <label>Company Website</label>
+        <input type="url" name="website" placeholder="https://yourcompany.com" />
+      </div>
+      <div class="form-field">
+        <label>Tell Us About Your Business</label>
+        <textarea name="message" placeholder="What industry are you in? How many leads do you get per month?"></textarea>
+      </div>
+      <button type="submit" class="btn-purple form-submit">BOOK MY FREE DEMO →</button>
+      <p id="form-status" style="margin-top:1rem;text-align:center;font-size:0.9rem;color:var(--purple);display:none;"></p>
+    </form>
+  </div>
+  <footer>
+    <div class="footer-logo"><img src="data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAAGNbWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAsaWxvYwAAAABEAAACAAEAAAABAAAB/AAADUwAAgAAAAEAAAG1AAAARwAAAEJpaW5mAAAAAAACAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAAAaaW5mZQIAAAAAAgAAYXYwMUFscGhhAAAAABppcmVmAAAAAAAAAA5hdXhsAAIAAQABAAAAw2lwcnAAAACdaXBjbwAAABRpc3BlAAAAAAAAAXwAAACiAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQAMAAAAABNjb2xybmNseAACAAIAAoAAAAAOcGl4aQAAAAABCAAAAAxhdjFDgQAcAAAAADhhdXhDAAAAAHVybjptcGVnOm1wZWdCOmNpY3A6c3lzdGVtczphdXhpbGlhcnk6YWxwaGEAAAAAHmlwbWEAAAAAAAAAAgABBAECgwQAAgQBBYYHAAANm21kYXQSAAoKAAAABD3uhNr5KjI3EACNgDjiQSDDNNK2z7NHyHJCAxoGjFFbiocLtC03+9poo6xfBBak6Hqer0ey0LcWDqXISIxBgBIACgsAAAAEPe6E2vkIQDK6GhAAiQAIIIIJBBLDLvC/vOsgQgP07ogriyOxdE5O4UCqjBJf6cScII9kwnAmhtoLTtufxZkBOBXZcs32iuySC3Jb9DqrdTnVKsBBWhNL/qIXbmONbo1YAvI6qflDAACnbLQ1lM99CKyyq2O1cjrw2H0sszsRhlGlUEmNuyTeYGW0Yls8S65OJCII5Au9tYN/vHOk7LGo0JuVbo7pjG3THqDN1iZNzGj+YRC56erY2JK7DonntdVH9soVE5rFL1DVnaoiciZNdmwjQxCMogrZlsuVjH+PDXf9CSz7O0YsgeIkLDsYLLp+btbjS9a6vxRRgWtwZCdLTodGM4RnI3fhmb8/AgTVpL7dUIGR+jS7KPmBZ7g5CAhnYofzxjMXLGM5XoadtZYyKPcBIsLRASW0exTs39BT+05ZCMkqN3ISADqjayLGyeGoAfniOSkvU5FZAAblordM3xjdmvp7Pw/EHPcLjGeRt3RFZp80ktHGbfUYXoXnXmjAAOPa1+8UbrTL0kHDOhswZkxH9Oa6r/Y90QdoTH1abVcC9CkG02fnEC1W4ESTbKQnw2wz8ntpiWDK/vnZhbn/yv3m0uicuURUuwgQ6yI0qZXidY+mD5qJ0Dse47zUj+mW6/oylC/uyzQHatVraOJzZjuMIO3JcYHNgIIwzb1AkxCHZKLF5zO8FMCT3qrb+lyt674nwMRz/2hIsPc9+RSo8ubwhJv0sKvCq0zf5lnyxzBzZSsza4iF5zw2aqOIjkaedjmJ2TaRstKz1C8zQaG9tqpZyy+DplhE9vJJiMqSbBvNyzubOCI69cXqZ2Cr+kZEnzj/9w8lAWunbu1l7RYJWsLLw39l07N6SNa5ZrU/iBodAg0lKcNgi+t1Odi4qlvyfs+MDvrEJ9zmILdox4CvaQI3VBrjWONUu9Su5Cw3S26sJR5rF1x81+nMCRxnxN12tv/nna84uR0qK0RcuUh/v5BdZFf6PDleJIkGuqw/CG6mnEdd5sTo/JeG9cRBT8Z42qDq4SZ4RyqN4V0L5j59BT+/N6JKPxTj0qPhzWyn4najRTa5jowIabiDZ9yMA96nXeMOsUskQQ9gpf3SxkH2A2zZcnomFS77LC+pmXAfDBuOGkjQIj3fM1Hu4cPJKbxPl/iuI6sINuTuQT7mym9aOtFWYGj9oAv3gw6Hzrfep77VclIjFzL3L4rU0oEMZGFU/gHhredySjAsfX5PwHp+FOFWju5S5caxTClxRxyZ6/x63VjCvgzuZvXgkhkPKuS5m0VF40Q2avk5vPwXQvtRYcVNodea4PPVbtLaFN201VYhizSFJm52Pe18WrR/VOlAqGbxmJGTY5ILFDJ/NkaBtj4VsC3f3wGmFfskE6k1itILmdvuPjVmUc+qLcgSGLzPJGUofoiFXpO06vR456zfQQ6zcRoEGmnjJ8IP83feReupwrl4QJW/sifOgeQyg1UFGRkAFOqMFy01/YjyRHXOx13ddiUhyeGuR/m51D5mMhgY50qUW65+HBo/J/pHUp9v3kcKtl2BysHEnShO0UeejjwrcQrnyx1eh/FgyUrKSdArzEGh729KEZ9Rj85BFdv1lNLrvgSKahh01ZlrtW/oMlbQGP0fkXz4DsD/yqnu4LCWKkvglMszOwhIKGKntarwX0nrA698bpCRepns+I7eqKmO7aYpvESmaOHcX3f7S4iCJCa9tCkVUyt0mndi4CYsWjqE9OayiBRiwzpvEsjp8nmGMuHexfPTJOlzMbvzPqRGrHUEnI6wtSeD2Z2/5x405NeWfQA/nQUBVYmSOFxlsX1D02ClUYBV6iGd5gvohTfmyK6uPL2PUu517s7rDpMdIyhvWbXBnqWsSI1wpBjMuuNhof7Rtx2VNIFrby1PMl3t5EZ0T6ZavB18iUpmd9wqTwrJdCQkaeRQnN+FM4Eqcb5itSFyv58UleLurFV/+iT/XzZHiOBOP5BfKZGfFoNGxYAIbCjrXV4q+sn4nbu934dWzKHHYwdvVmA3gqYFsEYhnjr+qtvQGDRKBX1Xz1t49oL8HggIF4nd7DKIbcgtJDHLQSQKJde4MiK5ygg/1FueojhKJUBPmU0s9AoZCUzn7ih3vd8NDR3zHo5BNq01NbRLvOBXmHlJbJR2yje7UYSpnEJ6eorp5KtRpEK/IpWJhniZRvYEEBxEGNyPcE9zulmQyVfWQQxGSksX+rCnRpyHLP4PoY3Pzh4kDWsn+3kNP8kLAs5L0zQlWA/sFocAlh1bxLRbes8FAFNW5g7USbVeI/AmohtAzjP1yFJTtHfi6I2PQc1nJuDbV/kQYq9kR76xmGrrT1BmDOrVDZI8TBzx9Rc3g9KhCjnmG7CRpjMLeOPVxPg3b2dIxlgAR5bB8BC1KJbotct8AlRXvxDa4+BspmCS2Tspgzazey5BM+6QmxxqI/LBanG0R17SFddIrOjeqIYPNL/8vwUbXPDe3kL3f0d1aGZYBcqwwSxJO8seU8KuKCw5lV7AmoGvf36peNYgo/jq1v+jzrVfDZlkT1uZNtwGHa4v8366qVY3Zrzh4o0rqTuDZt1q/kELuqYkrX4qH0LTanpINYI0xBLhJDok2PgxKN2QU7LDhkCgGTRZ+n89KltDwSrs55/m/0s/x4qStNHTu/jJKibvIGYEzFbPVHTUoZWPqvmGVv/++fGJbvYZN+Neq4fFGteVuWehfqdwdrSsx2hxYWcqxBVZRK2nvbmoyb+apSCnrHddC5gMzIORp8x7a9HCw+4YNZYxpGqqQ6iMCoX7imyMDaq6aYCkPiRXj13059JpIYHyPJ5ApGGqhIo/lbF6ZZJ7Cus67l6a88owVmp3h41NTJmmVa1I9bbdr851PyZfSe4ONNMTIQGeX0k0yJwKrUb/W+bYt4v6IkCKrbJuHKC2i+/t/uasL+cqUb92AT3Qm66s+jfaiwH1WDryj0s9cgunbN11waoauKPzC7Xnpd8Z6IezI8UjwCyaZgjQN35sGeQxMh14e45Jzbi3xEkORrnt7oKGLH3LfKMfcMUWOWCGFVw/SiiGm1tHIlGgAcsoK6lisrGh4QbQJ8/orKPCHbyOxzh9StYlKF/6iCg6kZNELgydtqmfR9Do69ixW9U72LcllMbhbKOv+jb1kHofbZe0djkCQIEERYJgwwkDIU0zYG9fmqczt/EwNoGcsnrtAl/OZ7FvLxo01AKaevMexE6UEsCaDbSKoJbgWWBhu4ZQsJJfcGrrZRoUndg9p3L+5gxIHui4m71HC3h+nN4OfdBwC+pdxvyRKiCD3hE6NzeM1CrnqUiL5JDBOVwG0/99VrnUs0phfVVo56njNUxE43kDfcqY+Q86Gxa+OBkgDIFuZAgrwjn6XM6yyU6OrK+q5cFsfzDCCmdu4EJgZaUxPQZA2nT0LLh/9ZMHYWtwZtLJKMDhNnAjFdnjQhi40fEhyEMlcGW0BmeRs7d0yZsIUyLEVele+k4A1LsLUUjrl+NvC6T89oPaGTbKCGchqhDe5x1NnQBX8Vx1OcOBRhP8sEldVwYpHFuupGGMtRJ8S5NTfPnOCSN6t2IOMWRF4sYj26+SorrQhW/rMY+H60vpjTfQ37HMz+XkEfMsmPpXoUd66wiE9zAVYbdAjInyvv2yj9dh9cFddhXnyyQyJgokYOcQhkIbvqTv8oZcMX2yU9LWtPbE1WKD+MjqqPrEDrPZQYBfWVyjoknfmV/ThONou9NNRkjyRDr8dH9D6IWrYfkWhUXvqVUdcPCWfednqCvH3weOKYJO3e4HV5BvK7Sh8Ot0ObCV0WsC2F+j5mkTMtJik1xvBaHtwUO7e/klGYPH1AIbIlbY35YU06ydazjAiiSwwZQDiQfWLGVFxk+96w7HT35IUDtjeYzRyBs67NjmwPGMhfmsZQX82zea5ExYGDR4GuSl2yxW1sy6hKRcxO1G7wxyOIfyHuQ5PsYPBCQG3uDowxnzpZOHhkfwcpmzqeekoyyNCoKQy7ofKpSZIWDwyGoX8vxyij4WwBXrPcvXfdvm870tLsY8CIX5M+A8CvhQXLSo12ZlnUtbNDfHu0h1OoSF9SmiOnxSYDJY/EUe3YvFkIWIXW/b5Gvyho2FXQSkXybKwWBQ/JBFxg5RG0WNHFIuQQcMUcVGgxEv+/n+HMHoH8hixFvZ4SxVkX/VnrdKHA6e36BJU1sYcPnD+dlG9ueepR6vtx/dXiLRmgNrIaAJx0Yn3DoHEJCGZt/avxX+FG5g2nYaliWhacvHas4vjYDhRw9+13LEFv1DKteXW5doZR7VqE0mXiaxm9DkV6dNygztBPnePE7J0+3sYJzWzje9a2rcLpxGT6EKqAQDH48oItHC/bUnAmIK7laRE6wx+2P9p2e+DkaXj5AY9UxIrQ//hIkVFYIAmD5xqdlIqdETUTGcwKFwwv///////////////////////4OXkNLB76emog4fXgchbMoeUkQiDqszC8SLvStB7O9btYnIk7NknDWLM8sE3uEiEY3XN+uBS5BabI9e0Fx0" alt="JFL Results AI" /></div>
+    <div class="footer-contact">
+      <a href="mailto:james@jflresults.com">james@jflresults.com</a> &nbsp;|&nbsp;
+      <a href="tel:+12248043692">+1 224 804 3692</a>
+    </div>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('terms'); return false;">Terms and Conditions</a>
+      <a href="#" onclick="showPage('privacy'); return false;">Privacy Policy</a>
+    </div>
+    <p class="footer-copy">© 2026 JFL Results. All Rights Reserved.</p>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════
+     TERMS OF SERVICE PAGE
+════════════════════════════════════ -->
+<div id="terms-page" class="page">
+  <div class="page-inner">
+    <h1>Terms of Service</h1>
+    <p><strong>Last updated: May, 2026</strong></p>
+
+    <h2>1. Agreement to Terms</h2>
+    <p>These Terms and Conditions, together with the Service Agreement, constitute a legally binding agreement made between the Client identified in the Service Agreement and JFL Results ("JFL"), concerning Client's access to and use of jflresultsai.com (the "Site"). Client agrees that by accessing the Site, Client has read, understood, and agreed to be bound by all of these Terms and Conditions. JFL reserves the right, in its sole discretion, to make changes or modifications to these Terms and Conditions at any time and for any reason.</p>
+
+    <h2>2. Client Access and Client Data</h2>
+    <p>JFL hereby grants Client a non-exclusive, non-transferable right to access the Site and use the Services during the term, solely for use by Client's authorized users in accordance with these Terms and Conditions. Such use is limited to Client's internal business use. JFL shall provide to Client the necessary passwords and network links or connections to allow Client to access the Site. The total number of authorized users will not exceed five, except as expressly agreed to in writing by the Parties. JFL acknowledges that Client owns all right, title, and interest, including all intellectual property rights, in and to Client's data uploaded to the Site.</p>
+
+    <h2>3. JFL's Intellectual Property Rights</h2>
+    <p>Client acknowledges that JFL owns all right, title, and interest, including all intellectual property rights, in and to JFL's intellectual property, which includes all source code, databases, functionality, software, website designs, audio, video, text, photographs and graphics on the Site (the "Content") and the trademarks, service marks and logos on the Site (the "Marks"). Client shall not use the Services or Site for any purposes beyond the scope of the access granted in these Terms and Conditions.</p>
+
+    <h2>4. Client Representations</h2>
+    <p>By using the Site, Client represents and warrants that: (1) all registration information Client submits will be true, accurate, current and complete; (2) Client will maintain the accuracy of such information; (3) Client will comply with these Terms and Conditions; (4) Client will not access the Site through automated or non-human means; (5) Client will not use the Site for any illegal or unauthorized purpose; (6) Client's use of the Site will not violate any applicable law or regulation; and (7) Client has obtained from its prospective customers the consent required by the TCPA or other applicable law.</p>
+
+    <h2>5. Client Registration</h2>
+    <p>Client must register with the Site in order to use it. Client is responsible to maintain the security of its password for access to the Site and will be responsible for all use of Client's account and password.</p>
+
+    <h2>6. Confidentiality</h2>
+    <p>From time to time during the Term, either Client or JFL may disclose or make available to the other information about its business affairs and services, confidential information, trade secrets, third-party confidential information, and other sensitive or proprietary information ("Confidential Information"). The Receiving Party shall, for three years from receipt of such Confidential Information, protect and safeguard the confidentiality of the Disclosing Party's Confidential Information with at least the same degree of care as the Receiving Party would protect its own Confidential Information.</p>
+
+    <h2>7. Cancellation</h2>
+    <p>In the event Services are terminated by either Party, Client shall pay for all appointments scheduled through the Services through the effective date of termination.</p>
+
+    <h2>8. Prohibited Activities</h2>
+    <p>Client may not access or use the Site for any purpose other than that for which JFL makes the Site available. As a user of the Site, Client agrees not to: use any information obtained from the Site to harass, abuse or harm another person; use the Site in a manner inconsistent with any applicable laws or regulations; upload or transmit viruses or other malicious material; engage in any automated use of the system; attempt to impersonate another user; interfere with or disrupt the Site or networks connected to the Site; or use the Site as part of any effort to compete with JFL.</p>
+
+    <h2>9. Warranties and Warranty Disclaimer</h2>
+    <p>JFL warrants that the Services (i) will be provided in compliance with all applicable laws; and (ii) do not contain any virus or other malicious code. EXCEPT FOR THE FOREGOING WARRANTIES, THE SERVICES ARE PROVIDED "AS IS" AND JFL HEREBY DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, STATUTORY OR OTHERWISE.</p>
+
+    <h2>10. Submissions</h2>
+    <p>Client acknowledges and agrees that any questions, comments, suggestions, ideas, feedback or other information regarding the Site ("Submissions") provided by Client to JFL are non-confidential and shall become JFL's sole property.</p>
+
+    <h2>11. Privacy Policy</h2>
+    <p>JFL cares about data privacy and security. Please review JFL's Privacy Policy. By using the Site, Client agrees to be bound by JFL's Privacy Policy, which is incorporated into these Terms and Conditions.</p>
+
+    <h2>12. Termination by JFL</h2>
+    <p>JFL reserves the right to, in its sole discretion and without notice or liability, deny access to and use of the Site to any person for any reason, including for breach of any representation, warranty or covenant contained in these Terms and Conditions or of any applicable law or regulation.</p>
+
+    <h2>13. Modifications and Interruptions</h2>
+    <p>JFL reserves the right to change, modify or remove the contents of the Site at any time or for any reason in its sole discretion without notice. JFL cannot guarantee the Site will be available at all times and will not be liable to Client for any loss, damage or inconvenience caused by Client's inability to access or use the Site during any downtime.</p>
+
+    <h2>14. Governing Law</h2>
+    <p>These Terms and Conditions and Client's use of the Site are governed by and construed in accordance with the laws of the State of Delaware applicable to agreements made and to be entirely performed within the State of Delaware, without regard to its conflict of law principles.</p>
+
+    <h2>15. Dispute Resolution</h2>
+    <p>To expedite resolution and control the cost of any dispute, the Parties agree to first attempt to negotiate any Dispute informally for at least thirty (30) days before initiating arbitration. Any Dispute arising out of or relating to the Agreement shall be settled by arbitration administered by the American Arbitration Association. The place of arbitration shall be San Francisco, California.</p>
+
+    <h2>16. Limitations of Liability</h2>
+    <p>IN NO EVENT WILL JFL OR ITS DIRECTORS, EMPLOYEES AND AGENTS BE LIABLE TO CLIENT OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, SPECIAL OR PUNITIVE DAMAGES, INCLUDING LOST PROFIT, LOST REVENUE, LOSS OF DATA OR OTHER DAMAGES ARISING FROM CLIENT'S USE OF THE SITE.</p>
+
+    <h2>17. Indemnification</h2>
+    <p>JFL shall indemnify, defend and hold harmless Client from and against any and all losses, damages, liabilities, costs incurred by Client resulting from any third-party claim that JFL's intellectual property infringes or misappropriates such third party's intellectual property rights. Client shall indemnify, defend and hold harmless JFL from and against any and all losses arising from Client's use of the Site, breach of these Terms, or violation of the rights of a third party.</p>
+
+    <h2>18. Data Security</h2>
+    <p>JFL will employ reasonable administrative, technical, and physical safeguards to ensure the confidentiality, integrity and availability of Client data. JFL represents and warrants that it is GDPR, SOC 2 and Australian Privacy Act compliant. JFL will use Client data solely for the purpose of delivering the Services to Client.</p>
+
+    <h2>19. Force Majeure</h2>
+    <p>Neither Party shall be held responsible for any delay or failure in performing the Agreement to the extent the delay or failure is caused by circumstances beyond its control, including fire, flood, explosion, war, strike, embargo, government order, act of God, or disruption of internet communications.</p>
+
+    <h2>20. Contact JFL Results</h2>
+    <p>Email: <a href="mailto:james@jflresults.com" style="color:var(--gold)">james@jflresults.com</a><br>
+    Phone: +1 224 804 3692</p>
+  </div>
+  <footer>
+    <div class="footer-logo"><img src="data:image/avif;base64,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" alt="JFL Results AI" /></div>
+    <div class="footer-contact">
+      <a href="mailto:james@jflresults.com">james@jflresults.com</a> &nbsp;|&nbsp;
+      <a href="tel:+12248043692">+1 224 804 3692</a>
+    </div>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('terms'); return false;">Terms and Conditions</a>
+      <a href="#" onclick="showPage('privacy'); return false;">Privacy Policy</a>
+    </div>
+    <p class="footer-copy">© 2026 JFL Results. All Rights Reserved.</p>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════
+     PRIVACY POLICY PAGE
+════════════════════════════════════ -->
+<div id="privacy-page" class="page">
+  <div class="page-inner">
+    <h1>Cookies + Privacy</h1>
+
+    <h2>1. Introduction</h2>
+    <p>Welcome to JFL Results! We are committed to safeguarding the privacy of our website visitors and users. This Cookies and Privacy Policy explains how we collect, use, disclose, and protect your information when you visit our website and use our services. Please read this policy carefully. If you do not agree with the terms of this policy, please do not access our site.</p>
+
+    <h2>2. What Information We Collect</h2>
+    <p><strong style="color:var(--white)">Personal Information:</strong> We may collect personal information such as your name, email address, phone number, and other contact details when you sign up for our services, subscribe to our newsletter, or contact us.</p>
+    <p><strong style="color:var(--white)">Non-Personal Information:</strong> We may also collect non-personal information such as your IP address, browser type, operating system, and browsing behavior through cookies and other tracking technologies.</p>
+
+    <h2>3. How We Use Your Information</h2>
+    <p>We use the information we collect to: provide and maintain our services; improve our website; communicate with you; and comply with legal obligations.</p>
+
+    <h2>4. Cookies and Tracking</h2>
+    <p><strong style="color:var(--white)">What Are Cookies?</strong> Cookies are small text files that are placed on your device by websites you visit. They are widely used to make websites work or work more efficiently.</p>
+    <p><strong style="color:var(--white)">How We Use Cookies:</strong> We use cookies to enhance user experience, analyze website performance, and market to users.</p>
+    <p><strong style="color:var(--white)">Types of Cookies We Use:</strong></p>
+    <p>• <strong style="color:var(--white)">Essential Cookies</strong> — Necessary for the website to function properly.</p>
+    <p>• <strong style="color:var(--white)">Performance Cookies</strong> — Collect information about how visitors use our website.</p>
+    <p>• <strong style="color:var(--white)">Functionality Cookies</strong> — Allow the website to remember your preferences.</p>
+    <p>• <strong style="color:var(--white)">Advertising Cookies</strong> — Used to deliver relevant advertisements.</p>
+    <p><strong style="color:var(--white)">Managing Cookies:</strong> You can control and manage cookies through your browser settings. Most browsers allow you to refuse or accept cookies. However, blocking essential cookies may affect the functionality of our website.</p>
+
+    <h2>5. Third-Party Services</h2>
+    <p>We may use third-party service providers to assist with various aspects of our business, such as hosting, analytics, and advertising. These third parties may have access to your information only to perform specific tasks on our behalf.</p>
+
+    <h2>6. How We Protect Your Information</h2>
+    <p>We implement a variety of security measures to maintain the safety of your personal information. These include encryption, firewalls, and secure servers. However, no method of transmission over the internet is 100% secure.</p>
+
+    <h2>7. Your Rights</h2>
+    <p>You have the right to: access your data; correct your data; delete your data; object to processing; and withdraw consent. To exercise any of these rights, please contact us at <a href="mailto:james@jflresults.com" style="color:var(--gold)">james@jflresults.com</a>.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>We may update this Cookies and Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page.</p>
+    <p><strong style="color:var(--white)">Last Updated: 5/10/2026</strong></p>
+
+    <h2>9. Contact Us</h2>
+    <p>If you have any questions, please contact us at: <a href="mailto:james@jflresults.com" style="color:var(--gold)">james@jflresults.com</a></p>
+  </div>
+  <footer>
+    <div class="footer-logo"><img src="data:image/avif;base64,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" alt="JFL Results AI" /></div>
+    <div class="footer-contact">
+      <a href="mailto:james@jflresults.com">james@jflresults.com</a> &nbsp;|&nbsp;
+      <a href="tel:+12248043692">+1 224 804 3692</a>
+    </div>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('terms'); return false;">Terms and Conditions</a>
+      <a href="#" onclick="showPage('privacy'); return false;">Privacy Policy</a>
+    </div>
+    <p class="footer-copy">© 2026 JFL Results. All Rights Reserved.</p>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════ -->
+<script>
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(page + '-page').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function calcUpdate() {
+    const leads     = parseInt(document.getElementById('c-leads').value) || 0;
+    const customers = parseInt(document.getElementById('c-customers').value) || 0;
+    const aged      = parseInt(document.getElementById('c-aged').value) || 0;
+
+    document.getElementById('c-leads-val').textContent     = leads.toLocaleString('en-US');
+    document.getElementById('c-customers-val').textContent = customers.toLocaleString('en-US');
+    document.getElementById('c-aged-val').textContent      = aged.toLocaleString('en-US');
+
+    // Formula: new leads * $25 value + customers * $50 upsell + aged leads * $15 re-engagement
+    const total = (leads * 25) + (customers * 50) + (aged * 15);
+    document.getElementById('c-result').textContent =
+      '$' + total.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  }
+
+  async function formSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const status = document.getElementById('form-status');
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.reset();
+        status.style.display = 'block';
+        status.style.color = 'var(--purple)';
+        status.textContent = '✓ Thank you! We\'ll be in touch shortly to book your free demo.';
+        btn.textContent = 'SENT ✓';
+      } else {
+        status.style.display = 'block';
+        status.style.color = '#e53e3e';
+        status.textContent = 'Something went wrong. Please email us directly at james@jflresults.com';
+        btn.disabled = false;
+        btn.textContent = 'BOOK MY FREE DEMO →';
+      }
+    } catch {
+      status.style.display = 'block';
+      status.style.color = '#e53e3e';
+      status.textContent = 'Network error. Please try again.';
+      btn.disabled = false;
+      btn.textContent = 'BOOK MY FREE DEMO →';
+    }
+  }
+
+  // Init on load
+  window.addEventListener('DOMContentLoaded', () => {
+    calcUpdate();
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

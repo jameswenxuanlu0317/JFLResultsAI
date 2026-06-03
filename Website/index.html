@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JFLResults.AI - Boost Sales with AI</title>
+  <meta name="description" content="Let our AI agents handle your DMs and fill your calendar with booked calls." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/"><img src="logo.avif" alt="JFL Results AI" /></a>
+  <div class="nav-links">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#features">Features</a>
+    <a href="/book-meeting-with-us" class="btn-purple">Try Free Demo</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="section-label">AI That Turns Lost Customers Into Sales</p>
+  <h1>BOOK MORE WITH <span>AI</span></h1>
+  <p class="hero-sub">And INSTANTLY <span>SAVE TIME</span> AND <span>CLOSE DEALS</span> WITH LEADS</p>
+  <a href="/book-meeting-with-us" class="btn-hero-outline">TRY FREE DEMO</a>
+</section>
+
+<!-- AI SKYROCKET -->
+<section id="ai-sales">
+  <p class="section-label">What AI Does For You</p>
+  <h2>AI CAN <span>SKYROCKET</span> YOUR SALES</h2>
+  <div class="cards-3">
+    <div class="card">
+      <h3>Close New Leads Much Faster</h3>
+      <p>Achieve faster, better, and more personal follow-up, that creates more happy customers at a higher conversion rate.</p>
+    </div>
+    <div class="card">
+      <h3>Sell More To Your Current Customers</h3>
+      <p>Increase the lifetime value of every single customer, by upselling and cross-selling new products and driving additional purchases.</p>
+    </div>
+    <div class="card">
+      <h3>Turn Old Leads Into New Revenue</h3>
+      <p>Close more deals without increasing marketing expenses, and lower the cost of acquiring a new customer.</p>
+    </div>
+  </div>
+  <a href="/book-meeting-with-us" class="btn-outline">AI DEMO</a>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <h2>CALCULATE YOUR <span>LOST REVENUE</span></h2>
+  <p class="subtitle">These numbers are based on the results we usually see in the market</p>
+  <div class="calc-grid">
+    <div class="calc-card">
+      <div class="calc-card-label">Amount of New Leads (Monthly):</div>
+      <input class="calc-slider" type="range" id="c-leads" min="100" max="20000" step="100" value="5000" oninput="calcUpdate();" />
+      <div class="calc-card-value" id="c-leads-val">5,000</div>
+    </div>
+    <div class="calc-card">
+      <div class="calc-card-label">Amount of Current Customers to Upsell to:</div>
+      <input class="calc-slider" type="range" id="c-customers" min="100" max="20000" step="100" value="5000" oninput="calcUpdate();" />
+      <div class="calc-card-value" id="c-customers-val">5,000</div>
+    </div>
+    <div class="calc-card">
+      <div class="calc-card-label">Amount of Aged Leads:</div>
+      <input class="calc-slider" type="range" id="c-aged" min="1000" max="200000" step="1000" value="50000" oninput="calcUpdate();" />
+      <div class="calc-card-value" id="c-aged-val">50,000</div>
+    </div>
+    <div class="calc-result-card">
+      <div class="result-label">You are missing out on:</div>
+      <div class="result-amount" id="c-result">$1,625,000</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <p class="section-label">The Process</p>
+  <h2>HERE IS <span>HOW IT WORKS</span>...</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>A New Lead Comes In<br>From Your Campaign</h3>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>The AI Ensures Every Lead Is Engaged Over<br>Instagram / Facebook / SMS</h3>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Qualified Leads Are<br>Booked In With Your Team</h3>
+    </div>
+  </div>
+  <a href="/book-meeting-with-us" class="btn-purple" style="padding:1rem 2.5rem;font-size:0.9rem;">TRY FREE DEMO</a>
+</section>
+
+<!-- NEVER MISS -->
+<section id="never-miss">
+  <h2>Your sales team will<br><span>NEVER</span> miss a lead again</h2>
+  <a href="/book-meeting-with-us" class="btn-purple-solid">Talk to JFL</a>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <h2>INDUSTRIES WE HAVE SEEN<br><span>REMARKABLE SUCCESS</span> IN...</h2>
+  <div class="industry-grid">
+    <div class="industry-item">
+      <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 36l6-16h36l6 16"/><rect x="4" y="36" width="56" height="14" rx="3"/><circle cx="16" cy="50" r="5"/><circle cx="48" cy="50" r="5"/><path d="M11 36h42"/>
+      </svg>
+      <span>Automotive</span>
+    </div>
+    <div class="industry-item">
+      <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="26"/><path d="M6 32h52M32 6C24 16 20 24 20 32s4 16 12 26M32 6c8 10 12 18 12 26s-4 16-12 26"/><path d="M10 20h44M10 44h44"/>
+      </svg>
+      <span>Travel</span>
+    </div>
+    <div class="industry-item">
+      <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="24" width="42" height="28" rx="2"/><line x1="4" y1="36" x2="46" y2="36"/><line x1="4" y1="48" x2="46" y2="48"/><line x1="18" y1="24" x2="18" y2="52"/><line x1="32" y1="24" x2="32" y2="52"/>
+        <circle cx="54" cy="14" r="6"/><line x1="54" y1="2" x2="54" y2="6"/><line x1="54" y1="22" x2="54" y2="26"/><line x1="42" y1="14" x2="46" y2="14"/><line x1="62" y1="14" x2="58" y2="14"/>
+      </svg>
+      <span>Solar</span>
+    </div>
+    <div class="industry-item">
+      <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4,32 32,8 60,32"/><rect x="12" y="32" width="40" height="24"/><rect x="26" y="42" width="12" height="14"/>
+        <line x1="12" y1="38" x2="52" y2="38"/><line x1="20" y1="32" x2="20" y2="56"/><line x1="44" y1="32" x2="44" y2="56"/>
+      </svg>
+      <span>Roofing</span>
+    </div>
+    <div class="industry-item">
+      <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="8" width="48" height="12" rx="2"/><rect x="8" y="26" width="48" height="12" rx="2"/><rect x="8" y="44" width="48" height="12" rx="2"/>
+      </svg>
+      <span>Siding</span>
+    </div>
+    <div class="industry-item">
+      <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="8" width="48" height="48" rx="2"/><line x1="32" y1="8" x2="32" y2="56"/><line x1="8" y1="32" x2="56" y2="32"/>
+        <path d="M16 16l6 6M42 16l6 6M16 40l6 6M42 40l6 6"/>
+      </svg>
+      <span>Window<br>Remodeling</span>
+    </div>
+    <div class="industry-item">
+      <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="26"/><line x1="32" y1="18" x2="32" y2="46"/><line x1="18" y1="32" x2="46" y2="32"/>
+      </svg>
+      <span>Clinics</span>
+    </div>
+    <div class="industry-item">
+      <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="28" width="56" height="28" rx="2"/><rect x="4" y="28" width="28" height="28"/><rect x="32" y="28" width="28" height="28"/>
+        <path d="M18 28v-8a6 6 0 0112 0v8"/><line x1="4" y1="42" x2="60" y2="42"/>
+        <circle cx="16" cy="35" r="2" fill="currentColor"/><circle cx="48" cy="35" r="2" fill="currentColor"/>
+      </svg>
+      <span>Kitchen<br>Remodeling</span>
+    </div>
+    <div class="industry-item">
+      <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 48L20 16h40L44 48z"/><line x1="16" y1="32" x2="56" y2="32"/><line x1="8" y1="40" x2="50" y2="40"/><line x1="28" y1="16" x2="12" y2="48"/><line x1="44" y1="16" x2="28" y2="48"/>
+      </svg>
+      <span>Flooring</span>
+    </div>
+    <div class="industry-item">
+      <svg class="industry-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="16" cy="32" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="48" cy="32" r="5"/>
+      </svg>
+      <span>And More</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES / CHECKLIST -->
+<section id="features">
+  <p class="intro">Don't Burn Your Leads</p>
+  <h2>ENSURE YOUR AI COMPANY HAS <span>THE FOLLOWING</span>...</h2>
+  <p class="sub">Before choosing an AI partner, make sure they tick every box below.</p>
+  <div class="checklist">
+    <div class="check-item"><div class="check-icon">✓</div><div><h4>Does the AI Sound Human?</h4><p>AI that can text without sounding like a robot.</p></div></div>
+    <div class="check-item"><div class="check-icon">✓</div><div><h4>Is It a Done-For-You Service?</h4><p>Get an expert to create AI for you. Ensuring high conversion rates and setup in under 7 days.</p></div></div>
+    <div class="check-item"><div class="check-icon">✓</div><div><h4>Do You Pay on Results Only?</h4><p>No upfront costs. Run a 100% free test, and only pay on real results.</p></div></div>
+    <div class="check-item"><div class="check-icon">✓</div><div><h4>Multi-Text Responses</h4><p>AI's ability to respond to multiple messages when a lead sends two or more messages in a row.</p></div></div>
+    <div class="check-item"><div class="check-icon">✓</div><div><h4>In-Convo Scheduling</h4><p>The AI's ability to schedule appointments dynamically in the conversation — not with a booking link. Results in higher conversions.</p></div></div>
+    <div class="check-item"><div class="check-icon">✓</div><div><h4>Stop Sequence</h4><p>AI's ability to stop responding when the lead isn't interested anymore.</p></div></div>
+    <div class="check-item"><div class="check-icon">✓</div><div><h4>Azure Servers</h4><p>Custom solutions on robust Azure servers with better uptime and end-to-end encryption. No use of limited no-code automation tools.</p></div></div>
+    <div class="check-item"><div class="check-icon">✓</div><div><h4>Custom Integrations</h4><p>The ability to custom code integrations to any calendar/CRM. Ensuring you don't have to change day-to-day operations.</p></div></div>
+  </div>
+  <div class="cta">
+    <p style="color:var(--gray);margin-bottom:1.5rem;font-size:1.15rem;font-family:'Georgia',serif;font-style:italic;">Start using AI today</p>
+    <a href="/book-meeting-with-us" class="btn-purple" style="padding:1rem 2.5rem;font-size:0.9rem;">Run a Free Test</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><img src="logo.avif" alt="JFL Results AI" /></div>
+  <div class="footer-contact">
+    <a href="mailto:james@jflresults.com">james@jflresults.com</a> &nbsp;|&nbsp;
+    <a href="tel:+12248043692">+1 224 804 3692</a>
+  </div>
+  <div class="footer-links">
+    <a href="/termsofservice">Terms and Conditions</a>
+    <a href="/privacypolicy">Privacy Policy</a>
+  </div>
+  <p class="footer-copy">© 2026 JFL Results. All Rights Reserved.</p>
+</footer>
+
+<script>
+  function calcUpdate() {
+    const leads     = parseInt(document.getElementById('c-leads').value) || 0;
+    const customers = parseInt(document.getElementById('c-customers').value) || 0;
+    const aged      = parseInt(document.getElementById('c-aged').value) || 0;
+    document.getElementById('c-leads-val').textContent     = leads.toLocaleString('en-US');
+    document.getElementById('c-customers-val').textContent = customers.toLocaleString('en-US');
+    document.getElementById('c-aged-val').textContent      = aged.toLocaleString('en-US');
+    const total = (leads * 25) + (customers * 50) + (aged * 15);
+    document.getElementById('c-result').textContent = '$' + total.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  }
+  window.addEventListener('DOMContentLoaded', () => { calcUpdate(); });
+</script>
+</body>
+</html>
